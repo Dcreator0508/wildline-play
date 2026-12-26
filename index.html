@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wildline GT | Play in your browser</title>
+<meta name="theme-color" content="#080a0e">
+<meta name="description" content="A dad built a racing game with AI. Race the Doha waterfront, take a shortcut through Ice Pass or challenge a friend in local split-screen.">
+<meta property="og:title" content="Wildline GT • Can you win on Ice Pass?">
+<meta property="og:type" content="website">
+<meta property="og:description" content="From a dad’s idea to eight circuits. Try the AI-assisted Unity racing game in your browser. No account needed.">
+<meta property="og:url" content="https://dcreator0508.github.io/wildline-play/">
+<meta property="og:image" content="https://dcreator0508.github.io/wildline-play/grid.jpg">
+<meta property="og:image:alt" content="A red GT car racing along the Doha waterfront at sunset in Wildline GT">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23080a0e'/%3E%3Cpath fill='%23eaff63' d='M5 36 17 12H25L13 36zm13 0 12-24h8L26 36z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--lime:#e6ff59;--dim:#b8beca;color-scheme:dark}
+body{margin:0;background:#06080d;color:white;font:16px Arial,Helvetica,sans-serif;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden}
+main{width:min(100vw,216dvh);height:min(100dvh,75vw);position:relative}
+canvas{display:block;position:absolute;width:100%;height:100%;outline:none;touch-action:none}
+aside{position:fixed;inset:0;background:#0a0c12;overflow:auto;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding: max(5vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right));font-size:clamp(12px,1.14vw,18px)}
+aside:before,aside:after{content:"";position:fixed;inset:0;z-index:-1}
+aside:before{background:url(grid.jpg) center 63%/cover;inset:-22% -40% -12% 0}
+aside:after{background:linear-gradient(90deg,#050810 3%,#050810e8 22%,#05081000 72%),linear-gradient(0deg,#06080dfc 0%,transparent 34%,transparent 74%,#06080da8)}
+header,footer,.brand,button,.row{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1em}
+.brand,small,footer,button{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.77em}
+.brand:before{content:"";display:inline-block;background:var(--lime);width:.55em;height:1.65em;transform:skew(-23deg);box-shadow:.85em 0 white,1.7em 0 white;margin:0 2.7em 0 .3em}
+header small{font-variant-numeric:tabular-nums}
+section{padding:3vh 0}
+section small,i{color:var(--lime)}
+h1{font:italic 1000 min(8.6vw,15vh)/.88 "Arial Black",Arial,sans-serif;letter-spacing:-.078em;margin:.15em 0 .18em -.045em;transform:skew(-4deg);white-space:nowrap}
+p{margin:.6em 0 1.65em;line-height:1.45;max-width:34em;font-size:1.08em}
+.row{gap:1.3em;min-height:4.2em}
+button{background:var(--lime);padding:1.3em 1.8em;border:none;border-radius:3px;color:#090b0e;font-size:.94em;cursor:pointer;gap:2.2em;transition:background .15s}
+button:hover{background:#fff}button:focus-visible{outline:2px solid white;outline-offset:5px}
+button:after{content:"";width:.68em;height:.68em;border-top:.22em solid;border-right:.22em solid;transform:rotate(45deg);box-shadow:inset 0 0 transparent}
+progress{width:min(24em,46vw);accent-color:var(--lime);height:.75em}
+#status{font-size:.84em;color:#ebeef2;line-height:1.5}
+footer{border-top:1px solid #ffffff40;padding-top:1.6em;color:var(--dim);letter-spacing:.07em;line-height:1.8}
+b{color:white} [hidden],.touch,#rotate{display:none}
+@media(pointer:coarse){.keys{display:none}.touch{display:inline}}
+@media(orientation:portrait){
+aside{padding:6svh 7vw}aside:before{inset:-5% -30% 30%;background-position:50% 55%}
+aside:after{background:linear-gradient(#040714ac,transparent 22%,#080b1100 34%,#080b11 61%)}
+section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em;max-width:22em}footer{flex-wrap:wrap;gap:.25em}
+#rotate{display:grid;place-content:center;text-align:center;line-height:1.6;position:fixed;inset:0;background:#070911;color:var(--lime);padding:10%}
+}
+@media(max-height:500px){aside{padding:5dvh max(6vw,env(safe-area-inset-left))}h1{font-size:13dvh}section{padding:1vh 0}p{margin:.6em 0 .9em}footer{padding-top:.8em}button{padding:1em 1.5em}}
+</style>
+</head>
+<body>
+<main id="game"><canvas id="unity-canvas" tabindex="0" aria-label="Wildline GT racing game"></canvas>
+<div id="rotate">Turn your device sideways to race.</div>
+<aside id="cover">
+<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.2.5</small></header>
+<section>
+<small>08 circuits &nbsp; / &nbsp; 04 cars</small>
+<h1>WILDLINE <i>GT</i></h1>
+<p id="note">Race the Doha waterfront. Cut through Ice Pass.<br>Take on a friend in split-screen.</p>
+<div class="row"><button id="start" autofocus>Play now</button><progress id="bar" aria-label="Loading game" max="1" value="0" hidden></progress>
+<span id="status" aria-live="polite">28 MB &nbsp;·&nbsp; No sign-in<br><span class="touch">Play in landscape</span></span></div>
+</section>
+<footer><span class="keys"><b>← →</b> Steer &nbsp; <b>↑</b> Accelerate &nbsp; <b>↓</b> Brake &nbsp; <b>B</b> Boost &nbsp; <b>F11</b> Full screen</span><span class="touch">Touch controls &nbsp; / &nbsp; Landscape</span><span>Built by a dad with AI</span></footer>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),canvas=$('unity-canvas'),start=$('start'),bar=$('bar'),statusEl=$('status');
+let failed=false;
+function fail(message){
+ failed=true;$('cover').hidden=false;$('note').textContent=message;bar.hidden=true;statusEl.textContent='';start.hidden=false;start.textContent='Try again';start.onclick=()=>location.reload()
+}
+if(location.protocol==='file:'){$('note').textContent='Open the hosted game or serve this folder using a web server.';start.hidden=true}
+start.onclick=()=>{
+ if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2')){fail('Wildline needs WebGL 2. Open this link in Safari, Chrome, Firefox or Edge with graphics acceleration enabled.');return}
+ start.hidden=true;bar.hidden=false;statusEl.textContent='Preparing the grid…';
+ const script=document.createElement('script');script.src='Build/Web.loader.js?v=625';
+ script.onerror=()=>fail('The game files could not be reached. Check your connection and try again.');
+ script.onload=()=>createUnityInstance(canvas,{
+ dataUrl:'Build/Web.data.unityweb?v=625',frameworkUrl:'Build/Web.framework.js.unityweb?v=625',codeUrl:'Build/Web.wasm.unityweb?v=625',
+ streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.2.5',
+ devicePixelRatio:Math.min(devicePixelRatio,1.5,1920/Math.max(1,canvas.clientWidth)),
+ showBanner:(msg,type)=>{if(type==='error'){console.error(msg);fail('The game could not start. Open this link in a full browser and try again.')}else console.warn(msg)}
+ },p=>{if(!failed){bar.value=p;statusEl.textContent=p<.9?'Loading  '+Math.floor(p*100)+'%':'Starting the engine…'}}).then(instance=>{
+ if(failed)return;
+ $('cover').hidden=true;canvas.focus();
+ window.addEventListener('keydown',e=>{if(e.code==='F11'&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!document.fullscreenElement){e.preventDefault();instance.SetFullscreen(1)}})
+ }).catch(err=>{console.error(err);fail('The game could not load. Try a full browser with graphics acceleration enabled.')});
+ document.head.appendChild(script);
+};
+</script></body></html>
