@@ -54,7 +54,7 @@ section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em
 <main id="game"><canvas id="unity-canvas" tabindex="0" aria-label="Wildline GT racing game"></canvas>
 <div id="rotate">Turn your device sideways to race.</div>
 <aside id="cover">
-<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.2.6</small></header>
+<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.2.7</small></header>
 <section>
 <small>08 circuits &nbsp; / &nbsp; 04 cars</small>
 <h1>WILDLINE <i>GT</i></h1>
@@ -74,11 +74,11 @@ if(location.protocol==='file:'){$('note').textContent='Open the hosted game or s
 start.onclick=()=>{
  if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2')){fail('Wildline needs WebGL 2. Open this link in Safari, Chrome, Firefox or Edge with graphics acceleration enabled.');return}
  start.hidden=true;bar.hidden=false;statusEl.textContent='Preparing the grid…';
- const script=document.createElement('script');script.src='Build/Web.loader.js?v=626';
+ const script=document.createElement('script');script.src='Build/Web.loader.js?v=627';
  script.onerror=()=>fail('The game files could not be reached. Check your connection and try again.');
  script.onload=()=>createUnityInstance(canvas,{
- dataUrl:'Build/Web.data.unityweb?v=626',frameworkUrl:'Build/Web.framework.js.unityweb?v=626',codeUrl:'Build/Web.wasm.unityweb?v=626',
- streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.2.6',
+ dataUrl:'Build/Web.data.unityweb?v=627',frameworkUrl:'Build/Web.framework.js.unityweb?v=627',codeUrl:'Build/Web.wasm.unityweb?v=627',
+ streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.2.7',
  devicePixelRatio:Math.min(devicePixelRatio,1.5,1920/Math.max(1,canvas.clientWidth)),
  showBanner:(msg,type)=>{if(type==='error'){console.error(msg);fail('The game could not start. Open this link in a full browser and try again.')}else console.warn(msg)}
  },p=>{if(!failed){bar.value=p;statusEl.textContent=p<.9?'Loading  '+Math.floor(p*100)+'%':'Starting the engine…'}}).then(instance=>{
