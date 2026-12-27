@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildline GT | One more lap. Always</title>
 <meta name="theme-color" content="#080a0e">
-<meta name="description" content="Race eleven circuits, unlock eight cars, solo or in local split-screen. Free in your browser, no sign-in.">
+<meta name="description" content="Eleven circuits and eight cars to unlock, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:title" content="Wildline GT • One more lap. Always">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Race eleven circuits, unlock eight cars, solo or in local split-screen. Free in your browser, no sign-in.">
+<meta property="og:description" content="Eleven circuits and eight cars to unlock, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:image" content="https://dcreator0508.github.io/wildline-play/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,19 +56,35 @@ section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em
 <main id="game"><canvas id="unity-canvas" tabindex="0" aria-label="Wildline GT racing game"></canvas>
 <div id="rotate">Turn your device sideways to race.</div>
 <aside id="cover">
-<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.5.0</small></header>
+<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.6.0</small></header>
 <section>
-<small>11 circuits &nbsp; / &nbsp; 08 cars to unlock</small>
+<small>11 circuits &nbsp; / &nbsp; 08 cars &nbsp; / &nbsp; Win to unlock</small>
 <h1>WILDLINE <i>GT</i></h1>
-<p id="note"><b>One more lap. Always.</b><br>Eleven circuits. Race solo or take on a friend in split-screen.</p>
+<p id="note"><b>One more lap. Always.</b><br>Win to open eleven circuits. Race solo or take on a friend in split-screen.</p>
 <div class="row"><button id="start" autofocus>Play now</button><progress id="bar" aria-label="Loading game" max="1" value="0" hidden></progress>
-<span id="status" aria-live="polite">28 MB &nbsp;·&nbsp; No sign-in<br><span class="touch">Play in landscape</span></span></div>
+<span id="status" aria-live="polite">31 MB &nbsp;·&nbsp; No sign-in<br><span class="touch">Play in landscape</span></span></div>
 </section>
 <footer><span class="keys"><b>← →</b> Steer &nbsp; <b>↑</b> Accelerate &nbsp; <b>↓</b> Brake &nbsp; <b>B</b> Boost &nbsp; <b>F11</b> Full screen</span><span class="touch">Touch controls &nbsp; / &nbsp; Landscape</span></footer>
 </aside></main>
 <script>
 const $=id=>document.getElementById(id),canvas=$('unity-canvas'),start=$('start'),bar=$('bar'),statusEl=$('status');
 let failed=false;
+// A challenge link carries the friend's time. Read it here so the page can greet the visitor.
+(()=>{
+ try{
+  const code=new URLSearchParams(location.search).get('c');if(!code||code.length>200)return;
+  const t=atob(code.replace(/-/g,'+').replace(/_/g,'/')),d=Uint8Array.from(t,c=>c.charCodeAt(0)),n=d[16];
+  if(d[0]!==1||d.length!==19+n||d[1]>10||n>12)return;
+  let a=7,b=31;for(let i=0;i<d.length-2;i++){a=(a+d[i])%251;b=(b+a)%251}
+  if(d[d.length-2]!==a||d[d.length-1]!==b)return;
+  const ms=d[4]<<16|d[5]<<8|d[6],name=t.slice(17,17+n);if(!/^[A-Z0-9 -]+$/.test(name))return;
+  const track=['Doha','Delhi','Hyderabad','Vizag','Ice Pass','Pine Ridge','Tokyo','Sydney','Abu Dhabi','London','Las Vegas'][d[1]];
+  const time=Math.floor(ms/60000)+':'+(ms%60000/1000).toFixed(3).padStart(6,'0');
+  const lead=document.createElement('b');lead.textContent=name+' challenges you.';
+  $('note').replaceChildren(lead,document.createElement('br'),document.createTextNode('Beat '+time+' at '+track+'. Same car, same track. No sign-in.'));
+  start.textContent='Take the challenge';
+ }catch(e){}
+})();
 function fail(message){
  failed=true;$('cover').hidden=false;$('note').textContent=message;bar.hidden=true;statusEl.textContent='';start.hidden=false;start.textContent='Try again';start.onclick=()=>location.reload()
 }
@@ -76,11 +92,11 @@ if(location.protocol==='file:'){$('note').textContent='Open the hosted game or s
 start.onclick=()=>{
  if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2')){fail('Wildline needs WebGL 2. Open this link in Safari, Chrome, Firefox or Edge with graphics acceleration enabled.');return}
  start.hidden=true;bar.hidden=false;statusEl.textContent='Preparing the grid…';
- const script=document.createElement('script');script.src='Build/Web.loader.js?v=650a';
+ const script=document.createElement('script');script.src='Build/Web.loader.js?v=660a';
  script.onerror=()=>fail('The game files could not be reached. Check your connection and try again.');
  script.onload=()=>createUnityInstance(canvas,{
- dataUrl:'Build/Web.data.unityweb?v=650a',frameworkUrl:'Build/Web.framework.js.unityweb?v=650a',codeUrl:'Build/Web.wasm.unityweb?v=650a',
- streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.5.0',
+ dataUrl:'Build/Web.data.unityweb?v=660a',frameworkUrl:'Build/Web.framework.js.unityweb?v=660a',codeUrl:'Build/Web.wasm.unityweb?v=660a',
+ streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.6.0',
  devicePixelRatio:Math.min(devicePixelRatio,1.5,1920/Math.max(1,canvas.clientWidth)),
  showBanner:(msg,type)=>{if(type==='error'){console.error(msg);fail('The game could not start. Open this link in a full browser and try again.')}else console.warn(msg)}
  },p=>{if(!failed){bar.value=p;statusEl.textContent=p<.9?'Loading  '+Math.floor(p*100)+'%':'Starting the engine…'}}).then(instance=>{
