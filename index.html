@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildline GT | Play in your browser</title>
 <meta name="theme-color" content="#080a0e">
-<meta name="description" content="Race the Doha waterfront, take a shortcut through Ice Pass or challenge a friend in local split-screen.">
+<meta name="description" content="One more lap. Always. Race eight circuits in four cars, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:title" content="Wildline GT • Fast cars, eight circuits, zero downloads">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Race eight circuits in four cars, solo or in local split-screen. Play in your browser without signing in.">
+<meta property="og:description" content="One more lap. Always. Race eight circuits in four cars, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:url" content="https://dcreator0508.github.io/wildline-play/">
-<meta property="og:image" content="https://dcreator0508.github.io/wildline-play/grid.jpg">
-<meta property="og:image:alt" content="A red GT car racing along the Doha waterfront at sunset in Wildline GT">
+<meta property="og:image" content="https://dcreator0508.github.io/wildline-play/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red GT car boosting past two rivals on a mountain circuit in Wildline GT">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23080a0e'/%3E%3Cpath fill='%23eaff63' d='M5 36 17 12H25L13 36zm13 0 12-24h8L26 36z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -21,7 +24,7 @@ main{width:min(100vw,216dvh);height:min(100dvh,75vw);position:relative}
 canvas{display:block;position:absolute;width:100%;height:100%;outline:none;touch-action:none}
 aside{position:fixed;inset:0;background:#0a0c12;overflow:auto;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding: max(5vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right));font-size:clamp(12px,1.14vw,18px)}
 aside:before,aside:after{content:"";position:fixed;inset:0;z-index:-1}
-aside:before{background:url(grid.jpg) center 63%/cover;inset:-22% -40% -12% 0}
+aside:before{background:url(race.jpg) center 63%/cover;inset:-22% -40% -12% 0}
 aside:after{background:linear-gradient(90deg,#050810 3%,#050810e8 22%,#05081000 72%),linear-gradient(0deg,#06080dfc 0%,transparent 34%,transparent 74%,#06080da8)}
 header,footer,.brand,button,.row{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:1em}
@@ -47,7 +50,7 @@ aside:after{background:linear-gradient(#040714ac,transparent 22%,#080b1100 34%,#
 section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em;max-width:22em}footer{flex-wrap:wrap;gap:.25em}
 #rotate{display:grid;place-content:center;text-align:center;line-height:1.6;position:fixed;inset:0;background:#070911;color:var(--lime);padding:10%}
 }
-@media(max-height:500px){aside{padding:5dvh max(6vw,env(safe-area-inset-left))}h1{font-size:13dvh}section{padding:1vh 0}p{margin:.6em 0 .9em}footer{padding-top:.8em}button{padding:1em 1.5em}}
+@media(max-height:500px){aside:before{background-position:center 20%;inset:0 -40% -12% 0}aside{padding:5dvh max(6vw,env(safe-area-inset-left))}h1{font-size:13dvh}section{padding:1vh 0}p{margin:.6em 0 .9em}footer{padding-top:.8em}button{padding:1em 1.5em}}
 </style>
 </head>
 <body>
@@ -58,7 +61,7 @@ section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em
 <section>
 <small>08 circuits &nbsp; / &nbsp; 04 cars</small>
 <h1>WILDLINE <i>GT</i></h1>
-<p id="note">Race the Doha waterfront. Cut through Ice Pass.<br>Take on a friend in split-screen.</p>
+<p id="note"><b>One more lap. Always.</b><br>Eight circuits. Race solo or take on a friend in split-screen.</p>
 <div class="row"><button id="start" autofocus>Play now</button><progress id="bar" aria-label="Loading game" max="1" value="0" hidden></progress>
 <span id="status" aria-live="polite">28 MB &nbsp;·&nbsp; No sign-in<br><span class="touch">Play in landscape</span></span></div>
 </section>
