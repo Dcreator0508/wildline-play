@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildline GT | Play in your browser</title>
 <meta name="theme-color" content="#080a0e">
-<meta name="description" content="One more lap. Always. Race eight circuits in four cars, solo or in local split-screen. Free in your browser, no sign-in.">
+<meta name="description" content="One more lap. Always. Race eight circuits, unlock eight cars, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:title" content="Wildline GT • Fast cars, eight circuits, zero downloads">
 <meta property="og:type" content="website">
-<meta property="og:description" content="One more lap. Always. Race eight circuits in four cars, solo or in local split-screen. Free in your browser, no sign-in.">
+<meta property="og:description" content="One more lap. Always. Race eight circuits, unlock eight cars, solo or in local split-screen. Free in your browser, no sign-in.">
 <meta property="og:url" content="https://dcreator0508.github.io/wildline-play/">
 <meta property="og:image" content="https://dcreator0508.github.io/wildline-play/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@ main{width:min(100vw,216dvh);height:min(100dvh,75vw);position:relative}
 canvas{display:block;position:absolute;width:100%;height:100%;outline:none;touch-action:none}
 aside{position:fixed;inset:0;background:#0a0c12;overflow:auto;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding: max(5vh,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right));font-size:clamp(12px,1.14vw,18px)}
 aside:before,aside:after{content:"";position:fixed;inset:0;z-index:-1}
-aside:before{background:url(race.jpg) center 63%/cover;inset:-22% -40% -12% 0}
+aside:before{background:url(city.jpg) center 60%/cover;inset:0 -4% 0 0}
 aside:after{background:linear-gradient(90deg,#050810 3%,#050810e8 22%,#05081000 72%),linear-gradient(0deg,#06080dfc 0%,transparent 34%,transparent 74%,#06080da8)}
 header,footer,.brand,button,.row{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:1em}
@@ -45,21 +45,21 @@ footer{border-top:1px solid #ffffff40;padding-top:1.6em;color:var(--dim);letter-
 b{color:white} [hidden],.touch,#rotate{display:none}
 @media(pointer:coarse){.keys{display:none}.touch{display:inline}}
 @media(orientation:portrait){
-aside{padding:6svh 7vw}aside:before{inset:-5% -30% 30%;background-position:50% 55%}
+aside{padding:6svh 7vw}aside:before{inset:-2% 0 38%;background-position:70% 50%}
 aside:after{background:linear-gradient(#040714ac,transparent 22%,#080b1100 34%,#080b11 61%)}
 section{margin-top:auto;padding-bottom:6vh}h1{font-size:11.7vw}p{font-size:1.2em;max-width:22em}footer{flex-wrap:wrap;gap:.25em}
 #rotate{display:grid;place-content:center;text-align:center;line-height:1.6;position:fixed;inset:0;background:#070911;color:var(--lime);padding:10%}
 }
-@media(max-height:500px){aside:before{background-position:center 20%;inset:0 -40% -12% 0}aside{padding:5dvh max(6vw,env(safe-area-inset-left))}h1{font-size:13dvh}section{padding:1vh 0}p{margin:.6em 0 .9em}footer{padding-top:.8em}button{padding:1em 1.5em}}
+@media(max-height:500px){aside:before{background-position:center 55%;inset:0 -4% 0 0}aside{padding:5dvh max(6vw,env(safe-area-inset-left))}h1{font-size:13dvh}section{padding:1vh 0}p{margin:.6em 0 .9em}footer{padding-top:.8em}button{padding:1em 1.5em}}
 </style>
 </head>
 <body>
 <main id="game"><canvas id="unity-canvas" tabindex="0" aria-label="Wildline GT racing game"></canvas>
 <div id="rotate">Turn your device sideways to race.</div>
 <aside id="cover">
-<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.2.7</small></header>
+<header><span class="brand">Wildline Motorsport</span><small>Web edition &nbsp; / &nbsp; 6.4.0</small></header>
 <section>
-<small>08 circuits &nbsp; / &nbsp; 04 cars</small>
+<small>08 circuits &nbsp; / &nbsp; 08 cars to unlock</small>
 <h1>WILDLINE <i>GT</i></h1>
 <p id="note"><b>One more lap. Always.</b><br>Eight circuits. Race solo or take on a friend in split-screen.</p>
 <div class="row"><button id="start" autofocus>Play now</button><progress id="bar" aria-label="Loading game" max="1" value="0" hidden></progress>
@@ -77,11 +77,11 @@ if(location.protocol==='file:'){$('note').textContent='Open the hosted game or s
 start.onclick=()=>{
  if(!window.WebAssembly||!document.createElement('canvas').getContext('webgl2')){fail('Wildline needs WebGL 2. Open this link in Safari, Chrome, Firefox or Edge with graphics acceleration enabled.');return}
  start.hidden=true;bar.hidden=false;statusEl.textContent='Preparing the grid…';
- const script=document.createElement('script');script.src='Build/Web.loader.js?v=627';
+ const script=document.createElement('script');script.src='Build/Web.loader.js?v=640b';
  script.onerror=()=>fail('The game files could not be reached. Check your connection and try again.');
  script.onload=()=>createUnityInstance(canvas,{
- dataUrl:'Build/Web.data.unityweb?v=627',frameworkUrl:'Build/Web.framework.js.unityweb?v=627',codeUrl:'Build/Web.wasm.unityweb?v=627',
- streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.2.7',
+ dataUrl:'Build/Web.data.unityweb?v=640b',frameworkUrl:'Build/Web.framework.js.unityweb?v=640b',codeUrl:'Build/Web.wasm.unityweb?v=640b',
+ streamingAssetsUrl:'StreamingAssets',fullscreenElementID:'game',companyName:'Wildline Motorsport',productName:'Wildline GT Apex 5',productVersion:'6.4.0',
  devicePixelRatio:Math.min(devicePixelRatio,1.5,1920/Math.max(1,canvas.clientWidth)),
  showBanner:(msg,type)=>{if(type==='error'){console.error(msg);fail('The game could not start. Open this link in a full browser and try again.')}else console.warn(msg)}
  },p=>{if(!failed){bar.value=p;statusEl.textContent=p<.9?'Loading  '+Math.floor(p*100)+'%':'Starting the engine…'}}).then(instance=>{
